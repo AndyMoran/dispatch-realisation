@@ -92,6 +92,8 @@ An honest declaration sits between the walls and moves with the path. Figure 1 s
 
 P^exp and B^exp are the energy still to be exported for the unit's schedule and for instructions already accepted, within the protection horizon: the current half-hour and the next three. The walls are the same under both branches; only the conversion of MDO differs. Branch B assumes charging and discharging are equally efficient, so that each is √η. Public data give only the round trip, so this split cannot be tested; it is recorded as a choice, with its alternative (M26). NESO receives each unit's charging and discharging efficiencies separately, so it could replace this assumption with each unit's own figures. Under Branch B, MDB is likewise divided by √η̂.
 
+NESO has since said which reading it expects. MDO and MDB "should reflect metered values", with losses up to the point of connection already reflected in them (NESO, email to the author, 26 November 2026, published with permission). That is Branch A. It is the basis NESO expects, not proof that every unit follows it. Every result here is still computed under both branches, as registered, and Branch B now shows what a unit declaring stored energy, against NESO's stated basis, would look like. Whether NESO's point of connection is where each unit is metered is not yet checked (M27).
+
 **The weak point is the efficiency.** The wall rises by η̂ times each import, and η̂ comes from the same meter. Over a short window it can be a few points out. A few points of a week's imports move the wall by more than the allowed tolerance. Section 4 shows the effect.
 
 **Three simplifications,** each with a known direction:
@@ -148,7 +150,7 @@ Meter data are used only once the Initial Settlement run (SF) has been made, or 
 
 ### 3.5 Disclosure
 
-The claims test physical consistency, not conduct, and one of their premises (M13) is unresolved. So this version publishes results for the fleet only, and no figure drawn from fewer than five units. Each company responsible for a unit (its lead party) receives that unit's results privately, at least ten working days before publication. Naming units would need five written conditions, none yet met (`PREREGISTRATION.md` §11).
+The claims test physical consistency, not conduct. So this version publishes results for the fleet only, and no figure drawn from fewer than five units. Each company responsible for a unit (its lead party) receives that unit's results privately, at least ten working days before publication. Naming units would need five written conditions (`PREREGISTRATION.md` §11). One is now met: NESO has settled M13 in writing.
 
 ## 4. What the known-answer tests showed
 
@@ -247,15 +249,15 @@ The gaps in section 4 are of two kinds, and so are the fixes. Some information c
 
 Consumers pay for balancing. Since April 2023, the charges that recover NESO's balancing costs (BSUoS) have been levied on final demand only ([Ofgem, CMP308 decision](https://www.ofgem.gov.uk/decision/cmp308-removal-bsuos-charges-generation)). Capacity Market payments are funded by a charge on electricity suppliers ([Electricity Capacity (Supplier Payment etc.) Regulations 2014, regulation 6](https://www.legislation.gov.uk/uksi/2014/3354/part/3/made)). When a declaration is wrong, NESO may skip a battery and buy something dearer, or count on energy that is not there. Either way, consumers pay. That gives the public an interest in declarations being right.
 
-This is not a call for a compliance audit. NESO already receives the declarations and can check them. The question is whether anyone else can.
+This is not a call for a compliance audit. NESO already receives the declarations, uses them as submitted, and could check them (R31). The question is whether anyone else can.
 
 ### 7.2 Track 1: publish
 
 None of these needs new measurement. None risks identifying a unit, because BMRS already names every unit they concern.
 
 1. **A register of storage energy for each unit.** Usable and nameplate MWh, with the dates they apply from, for every unit that declares MDO and MDB. SSEN's register has the field, but it is empty (R22). Linking each site to its unit is new work, and the larger task. A secondary unit may group several sites, which join and leave over time, so the register needs the sites behind each unit and their dates, not a single figure.
-2. **Auction results that can be joined to units.** A dated table linking each auction unit to the assets behind it and their Balancing Mechanism units. An auction unit is not a Balancing Mechanism unit and may group several assets, so the link needs dates as well as IDs. NESO probably holds it already. It says it calculates each unit's time-varying energy limits from its reserve and response contracts, which needs the link ([NESO, GC0166 Q&A workshop, 27 March 2026](https://www.neso.energy/document/379756/download)). Whether NESO keeps the link by Balancing Mechanism unit is not confirmed (R29). Mandatory frequency response should be covered too: it has no results by unit at all.
-3. **A written definition of what MDO counts.** Whether it is energy at the meter or energy in the cells (M13). One sentence from NESO would remove a branch from every result here.
+2. **Auction results that can be joined to units.** A dated table linking each auction unit to the assets behind it and their Balancing Mechanism units. An auction unit is not a Balancing Mechanism unit and may group several assets, so the link needs dates as well as IDs. NESO already holds it: it knows, by Balancing Mechanism unit, which units hold ancillary service contracts (NESO, email to the author, 26 November 2026, published with permission; R29). Publishing it needs no new data. Mandatory frequency response should be covered too: it has no results by unit at all.
+3. **NESO's definition of what MDO counts, in its guidance.** NESO has told us by email that MDO and MDB are energy at the point of connection (M13). The same sentence in its MDO/MDB best practice guide would let every participant and reader rely on it.
 4. **Better timestamps and flags on declarations.** NESO's receipt time beside BMRS's publish time (M14), a flag on placeholder defaults, and a flag marking a record as a response to a named instruction.
 5. **Settlement runs that can be cited.** BMRS's B1610 data return the latest settlement run by default (M6), so the same figure, downloaded on different dates, can differ. Archived runs that can be cited would let anyone reproduce a published figure.
 
@@ -276,7 +278,7 @@ So the second track is controlled access. NESO, or a body it appoints, would che
 |---|---|---|
 | Storage register for each unit | Public | Claim 4 for every unit, not a handful |
 | Link from auction units to units | Public | Claim 2's contract screen; part of Claim 3's committed energy |
-| What MDO counts (M13) | Public | Removes a branch from every claim |
+| What MDO counts (M13), in NESO's guidance | Public | One reading of every claim, citable by all; answered for this audit by email |
 | Receipt time and response flag | Public | Claim 5 as a measurement, not a bound |
 | Efficiency for each unit | Controlled | Claims 2 and 4: removes the main cause of false flags |
 | Committed energy | Controlled | Claim 1's ambiguity; Claim 3's control |
